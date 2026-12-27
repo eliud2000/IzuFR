@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IzuFr — интенсивный курс французского языка и подготовка к экзамену DELF B1/B2 за 8 недель. Разговорная практика, грамматика и пробные задания.">
+  <meta name="theme-color" content="#172554">
+  <title>IzuFr — DELF B1/B2 за 8 недель</title>
+  <style>
+    :root {
+      --navy:#172554; --blue:#3157c8; --red:#e44b58; --cream:#fffaf2;
+      --ink:#182033; --muted:#657087; --line:#e8eaf0; --white:#fff;
+      --shadow:0 18px 55px rgba(23,37,84,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#fff;font-size:13px;padding:9px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,234,240,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-1.2px;color:var(--navy)}
+    .brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--blue) 0 48%,#fff 48% 62%,var(--red) 62%);box-shadow:0 5px 15px #3157c833}
+    .navlinks{display:flex;align-items:center;gap:28px;color:#46516a;font-size:14px;font-weight:600}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:750;border:0;cursor:pointer;box-shadow:0 9px 22px #e44b5833;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(.97)}
+    .btn.secondary{background:var(--navy);box-shadow:none}
+    .hero{position:relative;overflow:hidden;padding:82px 0 88px;background:radial-gradient(circle at 83% 25%,#dce5ff 0,transparent 28%),linear-gradient(125deg,#fffaf2 0%,#f3f5ff 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-weight:800;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:3px;background:var(--red);border-radius:9px}
+    h1{font-size:clamp(42px,5.5vw,66px);line-height:1.04;letter-spacing:-2.8px;color:var(--navy);margin:20px 0}
+    h1 span{color:var(--blue)}
+    .lead{font-size:18px;line-height:1.7;color:#5b657b;max-width:590px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .micro{font-size:12px;color:var(--muted);margin-top:16px}
+    .visual{min-height:420px;position:relative;display:grid;place-items:center}
+    .poster{width:min(390px,100%);aspect-ratio: .88;border-radius:28px;background:var(--navy);padding:30px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);transform:rotate(2deg)}
+    .poster:before{content:"";position:absolute;width:280px;height:280px;border:48px solid #ffffff12;border-radius:50%;right:-100px;top:-75px}
+    .poster:after{content:"";position:absolute;width:220px;height:220px;background:var(--red);border-radius:50%;right:-80px;bottom:-100px}
+    .poster-kicker{font-size:12px;letter-spacing:2px;color:#bdcbff;font-weight:800}
+    .poster-big{font-size:78px;line-height:.95;font-weight:900;letter-spacing:-5px;margin-top:48px}
+    .poster-big small{font-size:26px;letter-spacing:0;color:#ff9ba2}
+    .poster-line{height:4px;width:60px;background:var(--red);margin:22px 0}
+    .poster-caption{font-size:19px;font-weight:700;max-width:210px;line-height:1.3}
+    .poster-bottom{position:absolute;bottom:28px;left:30px;font-size:12px;color:#bdcbff;letter-spacing:1px;z-index:2}
+    .floating{position:absolute;background:#fff;padding:15px 18px;border-radius:16px;box-shadow:var(--shadow);font-weight:750;color:var(--navy)}
+    .floating.one{left:-12px;top:58px}.floating.two{right:-14px;bottom:55px}
+    .floating b{color:var(--red);font-size:20px;margin-right:7px}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:690px;margin:0 auto 42px}
+    .section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;line-height:1.15;color:var(--navy);margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:19px;padding:25px;box-shadow:0 8px 28px #17255408}
+    .icon{width:45px;height:45px;display:grid;place-items:center;background:#edf1ff;border-radius:13px;font-size:21px;margin-bottom:17px}
+    .feature h3{color:var(--navy);font-size:18px;margin:0 0 8px}
+    .feature p{font-size:14px;color:var(--muted);margin:0}
+    .program{background:#f0f3ff}
+    .program-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+    .program-aside{background:var(--navy);border-radius:22px;padding:30px;color:#fff;position:sticky;top:105px}
+    .program-aside h3{font-size:27px;line-height:1.15;margin:0 0 14px}
+    .program-aside p{color:#c4cdef;font-size:14px}
+    .duration{font-size:48px;font-weight:900;color:#ff8e98;line-height:1;margin:25px 0 8px}
+    .weeks{display:grid;gap:13px}
+    .week{display:grid;grid-template-columns:54px 1fr;gap:17px;background:#fff;border-radius:16px;padding:18px 20px;border:1px solid #e7eaff}
+    .week-num{width:45px;height:45px;border-radius:13px;background:#edf1ff;color:var(--blue);display:grid;place-items:center;font-weight:850}
+    .week h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+    .week p{font-size:13px;color:var(--muted);margin:0}
+    .levels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .level{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+    .level-tag{font-size:12px;font-weight:850;letter-spacing:1.2px;color:var(--red)}
+    .level h3{font-size:28px;color:var(--navy);margin:8px 0}
+    .level p{font-size:14px;color:var(--muted)}
+    .level ul{padding-left:19px;color:#46516a;font-size:14px}
+    .level li{margin:7px 0}
+    .cta{background:var(--navy);color:#fff;padding:68px 0}
+    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .cta h2{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-1.3px;margin:0 0 10px}
+    .cta p{color:#c4cdef;margin:0}
+    .cta .btn{white-space:nowrap}
+    .faq{max-width:800px;margin:auto}
+    details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 21px;margin:11px 0}
+    summary{font-weight:750;color:var(--navy);cursor:pointer}
+    details p{color:var(--muted);font-size:14px;margin:12px 0 0}
+    footer{padding:28px 0;color:#758097;font-size:12px}
+    footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:#101a36aa;display:none;place-items:center;padding:20px;z-index:50}
+    .modal.open{display:grid}
+    .modal-card{background:#fff;border-radius:22px;padding:30px;width:min(460px,100%);position:relative}
+    .modal-card h2{color:var(--navy);margin:0 0 7px}
+    .modal-card p{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:27px;cursor:pointer;color:#758097}
+    label{display:block;font-size:13px;font-weight:700;color:#46516a;margin:12px 0 6px}
+    input,select{width:100%;padding:13px 14px;border:1px solid #dce1ec;border-radius:10px;font:inherit;outline:none}
+    input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157c81a}
+    .modal-card .btn{width:100%;margin-top:18px}
+    .form-note{font-size:11px!important;margin-top:12px!important}
+    @media(max-width:800px){
+      .navlinks{display:none}.hero{padding:58px 0}.hero-grid,.program-grid{grid-template-columns:1fr;gap:35px}
+      .visual{min-height:360px}.poster{width:310px}.floating.one{left:0}.floating.two{right:0}
+      .features{grid-template-columns:1fr 1fr}.program-aside{position:static}
+      .cta-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:540px){
+      .container{width:min(100% - 30px,1120px)}.topbar .container{justify-content:center;text-align:center}
+      .nav{height:66px}.nav .btn{padding:11px 14px;font-size:12px}
+      h1{letter-spacing:-1.8px}.lead{font-size:16px}.features,.levels{grid-template-columns:1fr}
+      section{padding:62px 0}.poster{width:270px}.poster-big{font-size:68px}
+      .week{padding:15px;grid-template-columns:45px 1fr;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>🇫🇷 Французский язык • Подготовка к DELF</span><span>Интенсивная программа на 8 недель</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark"></span>IzuFr</a>
+      <nav class="navlinks"><a href="#course">О курсе</a><a href="#program">Программа</a><a href="#levels">Уровни</a><a href="#faq">Вопросы</a></nav>
+      <button class="btn" data-open>Оставить заявку</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Твой французский. Твоя цель.</div>
+          <h1>DELF B1/B2<br><span>за 8 недель</span></h1>
+          <p class="lead">Подготовьтесь к экзамену DELF с понятной программой, регулярной практикой и фокусом на четырёх ключевых навыках: говорении, аудировании, чтении и письме.</p>
+          <div class="hero-actions">
+            <button class="btn" data-open>Начать подготовку <span>→</span></button>
+            <a class="btn secondary" href="#program">Посмотреть программу</a>
+          </div>
+          <div class="micro">Для тех, кто хочет системно подготовиться к международному экзамену DELF.</div>
+        </div>
+        <div class="visual" aria-label="IzuFr, курс подготовки к DELF">
+          <div class="floating one"><b>8</b> недель подготовки</div>
+          <div class="poster">
+            <div class="poster-kicker">IZUFR • FRENCH COURSE</div>
+            <div class="poster-big">DELF<br><small>B1 / B2</small></div>
+            <div class="poster-line"></div>
+            <div class="poster-caption">Французский язык — уверенно и по плану</div>
+            <div class="poster-bottom">PARLE • ÉCOUTE • LIS • ÉCRIS</div>
+          </div>
+          <div class="floating two"><b>4</b> навыка в фокусе</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="course">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Почему IzuFr</div>
+          <h2>Подготовка без хаоса и случайных уроков</h2>
+          <p>Каждая часть курса помогает развивать навыки, которые проверяются на экзамене DELF.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="icon">🗣️</div><h3>Разговорная практика</h3><p>Учитесь выражать мнение, аргументировать и поддерживать диалог на французском.</p></article>
+          <article class="feature"><div class="icon">🎧</div><h3>Аудирование</h3><p>Тренируйте понимание устной речи, ключевых деталей и основной мысли.</p></article>
+          <article class="feature"><div class="icon">📖</div><h3>Чтение и лексика</h3><p>Работайте с текстами, расширяйте словарный запас и учитесь находить нужную информацию.</p></article>
+          <article class="feature"><div class="icon">✍️</div><h3>Письменная речь</h3><p>Практикуйте структуру текста, аргументацию и письменные задания формата DELF.</p></article>
+          <article class="feature"><div class="icon">🧩</div><h3>Грамматика в контексте</h3><p>Закрепляйте грамматические конструкции на практических примерах и упражнениях.</p></article>
+          <article class="feature"><div class="icon">🎯</div><h3>Формат экзамена</h3><p>Знакомьтесь с типами заданий и тренируйтесь распределять время на экзамене.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="program" id="program">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">План обучения</div>
+          <h2>8 недель с понятной структурой</h2>
+          <p>Последовательная программа от укрепления базы до тренировочных экзаменационных заданий.</p>
+        </div>
+        <div class="program-grid">
+          <aside class="program-aside">
+            <div class="eyebrow" style="color:#bdcbff">Твой маршрут</div>
+            <h3>От подготовки к уверенности на экзамене</h3>
+            <p>Сосредоточьтесь на навыках, стратегии выполнения заданий и регулярной практике.</p>
+            <div class="duration">8</div><strong>недель обучения</strong>
+            <p>Уровни подготовки: DELF B1 и DELF B2.</p>
+            <button class="btn" data-open style="margin-top:10px">Узнать подробности →</button>
+          </aside>
+          <div class="weeks">
+            <article class="week"><div class="week-num">01</div><div><h3>Диагностика и план</h3><p>Определение текущего уровня, знакомство с форматом DELF и постановка учебных целей.</p></div></article>
+            <article class="week"><div class="week-num">02</div><div><h3>Грамматика и словарный запас</h3><p>Повторение ключевых конструкций и тематической лексики для выбранного уровня.</p></div></article>
+            <article class="week"><div class="week-num">03</div><div><h3>Compréhension orale</h3><p>Практика аудирования: основная идея, детали, контекст и работа с разными типами речи.</p></div></article>
+            <article class="week"><div class="week-num">04</div><div><h3>Compréhension écrite</h3><p>Чтение текстов, поиск информации, понимание аргументов и позиции автора.</p></div></article>
+            <article class="week"><div class="week-num">05</div><div><h3>Production écrite</h3><p>Структура письменного ответа, логика, связки, аргументация и практика заданий.</p></div></article>
+            <article class="week"><div class="week-num">06</div><div><h3>Production orale</h3><p>Монолог, диалог, выражение мнения и развитие аргументации.</p></div></article>
+            <article class="week"><div class="week-num">07</div><div><h3>Экзаменационная практика</h3><p>Комплексные задания, работа со временем и анализ типичных ошибок.</p></div></article>
+            <article class="week"><div class="week-num">08</div><div><h3>Финальная подготовка</h3><p>Пробный формат экзамена, повторение сложных тем и рекомендации перед DELF.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Выбери цель</div><h2>Подготовка для DELF B1 и B2</h2><p>Два уровня — разные задачи, глубина аргументации и требования к языку.</p></div>
+        <div class="levels">
+          <article class="level"><div class="level-tag">УРОВЕНЬ B1</div><h3>Самостоятельное общение</h3><p>Подготовка к пониманию повседневных ситуаций и выражению своей точки зрения.</p><ul><li>Рассказывать о личном опыте и планах</li><li>Понимать основную информацию</li><li>Писать связные тексты на знакомые темы</li><li>Объяснять мнение простыми аргументами</li></ul></article>
+          <article class="level"><div class="level-tag">УРОВЕНЬ B2</div><h3>Уверенная аргументация</h3><p>Подготовка к более сложным текстам, дискуссиям и развёрнутым ответам.</p><ul><li>Аргументировать и защищать свою позицию</li><li>Понимать сложные тексты и речь</li><li>Строить логичные письменные ответы</li><li>Участвовать в обсуждении абстрактных тем</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner"><div><h2>Готовы сделать следующий шаг<br>во французском?</h2><p>Оставьте заявку, чтобы узнать подробности курса IzuFr.</p></div><button class="btn" data-open>Записаться на курс →</button></div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2></div>
+        <div class="faq">
+          <details><summary>Можно ли подготовиться к DELF за 8 недель?</summary><p>Интенсивность подготовки зависит от вашего текущего уровня, регулярности занятий и времени на самостоятельную практику. Восемь недель — структура курса, а не гарантия сдачи экзамена.</p></details>
+          <details><summary>Подходит ли курс для B1 и B2?</summary><p>Да, программа ориентирована на подготовку к обоим уровням. Учебные задачи и сложность практики должны соответствовать выбранному уровню.</p></details>
+          <details><summary>Какие навыки проверяются на DELF?</summary><p>Экзамен включает аудирование, чтение, письменную и устную речь. Курс уделяет внимание всем четырём навыкам.</p></details>
+          <details><summary>Как узнать расписание и стоимость?</summary><p>Оставьте заявку через форму, и после подключения контактного канала команда IzuFr сможет ответить на ваши вопросы.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><a class="brand" href="#home"><span class="brand-mark"></span>IzuFr</a><span>© 2026 IzuFr. Курс французского языка DELF B1/B2.</span><span>Информация о расписании, стоимости и преподавателе уточняется организатором.</span></div></footer>
+
+  <div class="modal" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" aria-label="Закрыть" id="closeModal">×</button>
+      <h2 id="modalTitle">Интересует курс IzuFr?</h2>
+      <p>Оставьте контактные данные, чтобы запросить программу, расписание и стоимость.</p>
+      <form id="leadForm">
+        <label for="name">Ваше имя</label><input id="name" name="name" autocomplete="name" required placeholder="Как к вам обращаться?">
+        <label for="contact">Телефон или e-mail</label><input id="contact" name="contact" required placeholder="+7… или name@example.com">
+        <label for="level">Какой уровень вас интересует?</label>
+        <select id="level" name="level"><option>DELF B1</option><option>DELF B2</option><option>Пока не знаю</option></select>
+        <button class="btn" type="submit">Подготовить заявку</button>
+        <p class="form-note">Демонстрационная форма: перед публикацией подключите отправку заявок на e-mail, CRM или мессенджер и добавьте политику обработки персональных данных.</p>
+      </form>
+      <div id="formMessage" hidden><strong>Форма проверена!</strong><p>Сайт пока не отправляет заявки на сервер. Подключите обработчик формы перед запуском рекламы.</p></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('leadModal');
+    const openModal = () => modal.classList.add('open');
+    const closeModal = () => modal.classList.remove('open');
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', openModal));
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+    document.getElementById('leadForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('leadForm').hidden = true;
+      document.getElementById('formMessage').hidden = false;
+    });
+  </script>
+</body>
+</html>
